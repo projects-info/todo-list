@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My To-Do List</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         BACKGROUND
+    ========================== -->
+    <div class="background"></div>
+
+
+    <!-- =========================
+         TODO APP
+    ========================== -->
+    <main class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="title-section">
+
+                <h1>
+                    My To-Do List ✨
+                </h1>
+
+                <p>
+                    Let's get things done! 🚀
+                </p>
+
+            </div>
+
+            <button
+                id="saveBtn"
+                class="save-btn"
+            >
+                💾 Save
+            </button>
+
+        </header>
+
+
+        <!-- =========================
+             PROGRESS
+        ========================== -->
+
+        <section class="progress-card">
+
+            <div class="progress-header">
+
+                <span>
+                    Today's Progress
+                </span>
+
+                <strong id="progressPercent">
+                    0%
+                </strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    id="progressBar"
+                    class="progress-bar"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ADD TASK
+        ========================== -->
+
+        <section class="add-task">
+
+            <input
+                id="taskInput"
+                type="text"
+                placeholder="What do you want to do? ✏️"
+            >
+
+            <select id="prioritySelect">
+
+                <option value="normal">
+                    🙂 Normal
+                </option>
+
+                <option value="important">
+                    ⭐ Important
+                </option>
+
+                <option value="urgent">
+                    🔥 Urgent
+                </option>
+
+            </select>
+
+            <button
+                id="addTaskBtn"
+                class="add-btn"
+            >
+                Add Task +
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             FILTERS
+        ========================== -->
+
+        <div class="filters">
+
+            <button
+                class="filter active"
+                data-filter="all"
+            >
+                All
+            </button>
+
+            <button
+                class="filter"
+                data-filter="active"
+            >
+                Active
+            </button>
+
+            <button
+                class="filter"
+                data-filter="completed"
+            >
+                Completed
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             TASK LIST
+        ========================== -->
+
+        <section
+            id="taskList"
+            class="task-list"
+        ></section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer class="footer">
+
+            <span id="remainingText">
+                0 tasks remaining
+            </span>
+
+            <button id="clearCompletedBtn">
+                Clear Completed 🧹
+            </button>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Toast message -->
+    <div
+        id="toast"
+        class="toast"
+    ></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
