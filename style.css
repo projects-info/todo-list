@@ -1,6 +1,7 @@
-/* =========================================
+
+/* =========================================================
    RESET
-========================================= */
+========================================================= */
 
 * {
     box-sizing: border-box;
@@ -10,184 +11,156 @@ html,
 body {
     margin: 0;
     padding: 0;
-
     width: 100%;
     min-height: 100%;
+    font-family: "Baloo 2", "Trebuchet MS", sans-serif;
+}
 
-    font-family:
-        "Baloo 2",
-        "Trebuchet MS",
-        sans-serif;
+html {
+    overflow-x: hidden;
 }
 
 body {
     min-height: 100vh;
-
     overflow-x: hidden;
-
     background: #62c8f5;
 }
 
 
-/* =========================================
-   BACKGROUND IMAGE
-========================================= */
+/* =========================================================
+   BACKGROUND
+========================================================= */
 
 .background {
     position: fixed;
-
     inset: 0;
+    width: 100%;
+    height: 100dvh;
 
-    width: 100vw;
-    height: 100vh;
+    z-index: -10;
 
-    z-index: -1;
-
-    background-image:
-        url("imgs/bg_16_9.png");
-
-    background-size: cover;
-
-    background-position: center center;
-
+    background-image: url("imgs/desktop-bg.png.png");
     background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-color: #62c8f5;
 }
 
 
-/* =========================================
-   MAIN TODO CARD
-========================================= */
+/* =========================================================
+   DESKTOP
+========================================================= */
 
-.app {
-    position: fixed;
+@media (min-width: 801px) {
 
-    top: 50%;
-    left: 50%;
+    .background {
+        background-size: cover;
+        background-position: center center;
+    }
 
-    transform: translate(-50%, -50%);
+    .app {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
 
-    width: min(820px, 90vw);
+        width: min(620px, calc(100vw - 40px));
+        max-height: calc(100vh - 40px);
 
-    max-height: 88vh;
+        padding: 26px;
 
-    margin: 0;
+        background: rgba(255, 255, 255, 0.95);
 
-    padding: clamp(22px, 3vw, 34px);
+        border-radius: 28px;
 
-    background: rgba(255, 255, 255, 0.94);
+        box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.20);
 
-    border-radius: 28px;
+        backdrop-filter: blur(4px);
 
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.20);
-
-    backdrop-filter: blur(4px);
-
-    overflow-y: auto;
-    overflow-x: hidden;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
 }
 
 
-/* =========================================
+/* =========================================================
    HEADER
-========================================= */
+========================================================= */
 
 .header {
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
-    gap: 20px;
-
-    margin-bottom: 22px;
+    gap: 18px;
+    margin-bottom: 20px;
 }
 
 
-/* =========================================
+/* =========================================================
    TITLE
-========================================= */
+========================================================= */
+
+.title-section {
+    min-width: 0;
+}
 
 .title-section h1 {
     margin: 0;
 
     color: #1478ed;
 
-    font-size:
-        clamp(
-            32px,
-            4vw,
-            50px
-        );
+    font-size: clamp(32px, 4vw, 42px);
 
     line-height: 1;
-
     font-weight: 800;
 }
 
 .title-section p {
-    margin: 8px 0 0;
+    margin: 7px 0 0;
 
     color: #555;
 
-    font-size:
-        clamp(
-            14px,
-            1.5vw,
-            19px
-        );
+    font-size: clamp(14px, 1.5vw, 17px);
 
+    line-height: 1.2;
     font-weight: 600;
 }
 
 
-/* =========================================
+/* =========================================================
    SAVE BUTTON
-========================================= */
+========================================================= */
 
 .save-btn {
     flex-shrink: 0;
 
     border: none;
 
-    padding: 13px 22px;
+    padding: 12px 19px;
 
-    border-radius: 14px;
+    border-radius: 13px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #147ff1,
-            #0868dc
-        );
+    background: linear-gradient(
+        135deg,
+        #147ff1,
+        #0868dc
+    );
 
     color: white;
 
     font-family: inherit;
 
-    font-size:
-        clamp(
-            14px,
-            1.5vw,
-            18px
-        );
-
+    font-size: 15px;
     font-weight: 700;
 
     cursor: pointer;
 
     box-shadow:
-        0 7px 18px
-        rgba(
-            20,
-            120,
-            237,
-            0.25
-        );
+        0 7px 18px rgba(20, 120, 237, 0.25);
 
-    transition:
-        0.2s ease;
+    transition: 0.2s ease;
 }
 
 .save-btn:hover {
@@ -195,54 +168,35 @@ body {
 }
 
 
-/* =========================================
+/* =========================================================
    PROGRESS CARD
-========================================= */
+========================================================= */
 
 .progress-card {
-    padding:
-        clamp(
-            15px,
-            2vw,
-            20px
-        );
+    padding: 15px 16px;
 
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 
     border: 2px dashed #9dcaff;
 
-    border-radius: 18px;
+    border-radius: 17px;
 
-    background:
-        rgba(
-            242,
-            249,
-            255,
-            0.82
-        );
+    background: rgba(242, 249, 255, 0.82);
 }
 
 
-/* =========================================
+/* =========================================================
    PROGRESS HEADER
-========================================= */
+========================================================= */
 
 .progress-header {
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
 
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 
-    font-size:
-        clamp(
-            16px,
-            1.7vw,
-            20px
-        );
-
+    font-size: 16px;
     font-weight: 700;
 }
 
@@ -251,14 +205,13 @@ body {
 }
 
 
-/* =========================================
+/* =========================================================
    PROGRESS BAR
-========================================= */
+========================================================= */
 
 .progress-track {
     width: 100%;
-
-    height: 16px;
+    height: 13px;
 
     overflow: hidden;
 
@@ -269,56 +222,52 @@ body {
 
 .progress-bar {
     width: 0%;
-
     height: 100%;
 
     border-radius: 20px;
 
-    background:
-        linear-gradient(
-            90deg,
-            #0879ec,
-            #218bf4
-        );
+    background: linear-gradient(
+        90deg,
+        #0879ec,
+        #218bf4
+    );
 
-    transition:
-        width 0.3s ease;
+    transition: width 0.3s ease;
 }
 
 
-/* =========================================
-   ADD TASK AREA
-========================================= */
+/* =========================================================
+   ADD TASK
+========================================================= */
 
 .add-task {
     display: grid;
 
     grid-template-columns:
         minmax(0, 1fr)
-        150px
-        140px;
+        108px
+        105px;
 
-    gap: 10px;
+    gap: 8px;
 
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 
-/* =========================================
+/* =========================================================
    INPUT + SELECT
-========================================= */
+========================================================= */
 
 input,
 select {
     width: 100%;
+    height: 42px;
 
-    height: 55px;
-
-    padding: 0 15px;
+    padding: 0 12px;
 
     border: 2px solid #e0e4ea;
 
-    border-radius: 14px;
+    border-radius: 12px;
 
     outline: none;
 
@@ -326,8 +275,7 @@ select {
 
     font-family: inherit;
 
-    font-size: 16px;
-
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -336,46 +284,37 @@ select:focus {
     border-color: #6faef7;
 
     box-shadow:
-        0 0 0 4px
-        rgba(
-            20,
-            120,
-            237,
-            0.08
-        );
+        0 0 0 4px rgba(20, 120, 237, 0.08);
 }
 
 
-/* =========================================
+/* =========================================================
    ADD BUTTON
-========================================= */
+========================================================= */
 
 .add-btn {
-    height: 55px;
+    height: 42px;
 
     border: none;
 
-    border-radius: 14px;
+    border-radius: 12px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #147ff1,
-            #0868dc
-        );
+    background: linear-gradient(
+        135deg,
+        #147ff1,
+        #0868dc
+    );
 
     color: white;
 
     font-family: inherit;
 
-    font-size: 16px;
-
+    font-size: 14px;
     font-weight: 700;
 
     cursor: pointer;
 
-    transition:
-        0.2s ease;
+    transition: 0.2s ease;
 }
 
 .add-btn:hover {
@@ -383,22 +322,21 @@ select:focus {
 }
 
 
-/* =========================================
-   FILTER BUTTONS
-========================================= */
+/* =========================================================
+   FILTERS
+========================================================= */
 
 .filters {
     display: flex;
+    gap: 8px;
 
-    gap: 9px;
-
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .filter {
     border: none;
 
-    padding: 8px 20px;
+    padding: 7px 16px;
 
     border-radius: 22px;
 
@@ -408,8 +346,7 @@ select:focus {
 
     font-family: inherit;
 
-    font-size: 16px;
-
+    font-size: 14px;
     font-weight: 700;
 
     cursor: pointer;
@@ -417,21 +354,20 @@ select:focus {
 
 .filter.active {
     color: white;
-
     background: #1478ed;
 }
 
 
-/* =========================================
+/* =========================================================
    TASK LIST
-========================================= */
+========================================================= */
 
 .task-list {
     width: 100%;
 
     border: 1px solid #e1e5ea;
 
-    border-radius: 16px;
+    border-radius: 15px;
 
     overflow: hidden;
 
@@ -439,26 +375,26 @@ select:focus {
 }
 
 
-/* =========================================
+/* =========================================================
    TASK
-========================================= */
+========================================================= */
 
 .task {
-    min-height: 70px;
+    min-height: 58px;
 
     display: grid;
 
     grid-template-columns:
-        35px
+        30px
         minmax(0, 1fr)
         auto
         auto;
 
     align-items: center;
 
-    gap: 10px;
+    gap: 8px;
 
-    padding: 8px 14px;
+    padding: 7px 10px;
 
     border-bottom: 1px solid #e7e9ec;
 }
@@ -468,14 +404,13 @@ select:focus {
 }
 
 
-/* =========================================
+/* =========================================================
    CHECKBOX
-========================================= */
+========================================================= */
 
 .check {
-    width: 27px;
-
-    height: 27px;
+    width: 24px;
+    height: 24px;
 
     appearance: none;
 
@@ -492,7 +427,6 @@ select:focus {
 
 .check:checked {
     background: #12b83a;
-
     border-color: #12b83a;
 }
 
@@ -501,53 +435,49 @@ select:focus {
 
     position: absolute;
 
-    left: 4px;
-
-    top: -4px;
+    left: 3px;
+    top: -5px;
 
     color: white;
 
-    font-size: 21px;
-
+    font-size: 20px;
     font-weight: 800;
 }
 
 
-/* =========================================
+/* =========================================================
    TASK NAME
-========================================= */
+========================================================= */
 
 .task-name {
-    font-size:
-        clamp(
-            15px,
-            1.5vw,
-            19px
-        );
+    min-width: 0;
+
+    font-size: 15px;
+
+    line-height: 1.2;
 
     font-weight: 600;
 
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .task.completed .task-name {
     text-decoration: line-through;
-
     color: #888;
 }
 
 
-/* =========================================
-   PRIORITY BADGES
-========================================= */
+/* =========================================================
+   PRIORITY BADGE
+========================================================= */
 
 .badge {
-    padding: 4px 12px;
+    padding: 3px 9px;
 
     border-radius: 20px;
 
-    font-size: 14px;
-
+    font-size: 11px;
     font-weight: 700;
 
     white-space: nowrap;
@@ -569,37 +499,29 @@ select:focus {
     border: 1px solid #ffd28d;
 }
 
-.badge.urgent {
-    color: #f23a3a;
 
-    background: #fff0f0;
-
-    border: 1px solid #ffcaca;
-}
-
-
-/* =========================================
-   ACTION BUTTONS
-========================================= */
+/* =========================================================
+   ACTIONS
+========================================================= */
 
 .actions {
     display: flex;
-
-    gap: 6px;
+    gap: 5px;
 }
 
 .action-btn {
-    width: 42px;
+    width: 34px;
+    height: 34px;
 
-    height: 42px;
+    padding: 0;
 
-    border-radius: 10px;
+    border-radius: 9px;
 
     background: white;
 
     cursor: pointer;
 
-    font-size: 18px;
+    font-size: 15px;
 
     border: 2px solid #d9e9ff;
 }
@@ -615,40 +537,38 @@ select:focus {
 }
 
 
-/* =========================================
-   EMPTY TASK LIST
-========================================= */
+/* =========================================================
+   EMPTY
+========================================================= */
 
 .empty {
-    padding: 35px 15px;
+    padding: 30px 12px;
 
     text-align: center;
 
     color: #888;
 
-    font-size: 17px;
+    font-size: 15px;
 }
 
 
-/* =========================================
+/* =========================================================
    FOOTER
-========================================= */
+========================================================= */
 
 .footer {
     display: flex;
 
     justify-content: space-between;
-
     align-items: center;
 
-    gap: 15px;
+    gap: 10px;
 
-    padding-top: 18px;
+    padding-top: 14px;
 
     color: #666;
 
-    font-size: 16px;
-
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -661,29 +581,28 @@ select:focus {
 
     font-family: inherit;
 
-    font-size: 16px;
-
+    font-size: 13px;
     font-weight: 700;
 
     cursor: pointer;
+
+    padding: 3px;
 }
 
 
-/* =========================================
+/* =========================================================
    TOAST
-========================================= */
+========================================================= */
 
 .toast {
     position: fixed;
 
     left: 50%;
-
     bottom: 25px;
 
-    transform:
-        translate(-50%, 80px);
+    transform: translate(-50%, 80px);
 
-    padding: 11px 22px;
+    padding: 10px 20px;
 
     border-radius: 30px;
 
@@ -698,89 +617,95 @@ select:focus {
     transition: 0.25s;
 
     z-index: 100;
+
+    max-width: calc(100vw - 30px);
+
+    text-align: center;
 }
 
 .toast.show {
     opacity: 1;
 
-    transform:
-        translate(-50%, 0);
+    transform: translate(-50%, 0);
 }
 
 
-/* =========================================
+/* =========================================================
    TABLET
    551px - 800px
-========================================= */
+========================================================= */
 
-@media (max-width: 800px) {
+@media (min-width: 551px) and (max-width: 800px) {
+
+    .background {
+        background-size: 100% 100%;
+        background-position: center center;
+    }
 
     .app {
-        width: calc(100vw - 30px);
-
-        max-height: 90vh;
+        position: fixed;
 
         top: 50%;
         left: 50%;
 
-        transform:
-            translate(-50%, -50%);
+        transform: translate(-50%, -50%);
 
-        margin: 0;
+        width: 72vw;
+        max-width: 560px;
+
+        max-height: 88dvh;
+
+        padding: 18px;
+
+        border-radius: 22px;
     }
 
-    .add-task {
-        grid-template-columns:
-            minmax(0, 1fr)
-            130px;
+    .title-section h1 {
+        font-size: 30px;
     }
 
-    .add-btn {
-        grid-column: 1 / -1;
+    .title-section p {
+        font-size: 13px;
+    }
+
+    .save-btn {
+        padding: 9px 13px;
+        font-size: 12px;
     }
 }
 
 
-/* =========================================
+/* =========================================================
    MOBILE
-   551px and below
-========================================= */
+   0px - 550px
+
+   SMALL CENTER BOX
+   BACKGROUND CHARACTERS REMAIN VISIBLE
+========================================================= */
 
 @media (max-width: 550px) {
 
-    /* -------------------------------------
-       MOBILE BACKGROUND
-    ------------------------------------- */
+    /* -----------------------------------------------------
+       BACKGROUND
+    ----------------------------------------------------- */
 
     .background {
         position: fixed;
-
         inset: 0;
 
-        width: 100vw;
-
+        width: 100%;
         height: 100dvh;
 
-        background-image:
-            url("imgs/bg_16_9.png");
-
-        /*
-           COVER fills the complete phone.
-           Some sides of a 16:9 image may crop.
-        */
-        background-size: cover;
-
+        background-size: 100% 100%;
         background-position: center center;
 
         background-repeat: no-repeat;
-
-        z-index: -1;
     }
 
 
-    /* -------------------------------------
-       TODO CARD
-    ------------------------------------- */
+    /* -----------------------------------------------------
+       APP CONTAINER
+    ----------------------------------------------------- */
 
     .app {
         position: fixed;
@@ -788,62 +713,60 @@ select:focus {
         top: 50%;
         left: 50%;
 
-        transform:
-            translate(-50%, -50%);
+        transform: translate(-50%, -50%);
 
-        width: calc(100vw - 20px);
+        /*
+           IMPORTANT:
+           Keep the box narrow so the four
+           background characters remain visible.
+        */
 
-        max-height:
-            calc(100dvh - 20px);
+        width: 46vw;
 
-        height: auto;
+        min-width: 210px;
+        max-width: 300px;
+
+        max-height: 58dvh;
+
+        padding: 9px;
 
         margin: 0;
 
-        padding: 16px 12px;
+        border-radius: 15px;
 
-        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.95);
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.20);
+
+        backdrop-filter: blur(3px);
 
         overflow-y: auto;
-
         overflow-x: hidden;
-
-        -webkit-overflow-scrolling: touch;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        HEADER
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .header {
-        display: flex;
+        gap: 4px;
 
-        align-items: center;
-
-        justify-content: space-between;
-
-        gap: 8px;
-
-        margin-bottom: 16px;
+        margin-bottom: 7px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        TITLE
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .title-section {
         min-width: 0;
     }
 
     .title-section h1 {
-        font-size:
-            clamp(
-                24px,
-                7vw,
-                30px
-            );
+        font-size: 18px;
 
         line-height: 1;
 
@@ -851,225 +774,220 @@ select:focus {
     }
 
     .title-section p {
-        margin-top: 5px;
+        margin-top: 3px;
 
-        font-size:
-            clamp(
-                11px,
-                3.5vw,
-                14px
-            );
+        font-size: 7px;
 
-        line-height: 1.2;
+        line-height: 1.1;
+
+        white-space: nowrap;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        SAVE BUTTON
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .save-btn {
-        flex-shrink: 0;
+        padding: 5px 7px;
 
-        padding: 8px 11px;
+        border-radius: 8px;
 
-        border-radius: 11px;
+        font-size: 8px;
 
-        font-size: 12px;
+        white-space: nowrap;
     }
 
 
-    /* -------------------------------------
-       PROGRESS CARD
-    ------------------------------------- */
+    /* -----------------------------------------------------
+       PROGRESS
+    ----------------------------------------------------- */
 
     .progress-card {
-        padding: 13px;
+        padding: 6px;
 
-        margin-bottom: 16px;
+        margin-bottom: 7px;
 
-        border-radius: 15px;
+        border-radius: 9px;
+
+        border-width: 1px;
     }
 
     .progress-header {
-        margin-bottom: 9px;
+        margin-bottom: 4px;
 
-        font-size: 14px;
+        font-size: 8px;
     }
 
     .progress-track {
-        height: 12px;
+        height: 5px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        ADD TASK
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .add-task {
-        display: grid;
-
         grid-template-columns: 1fr;
 
-        gap: 8px;
+        gap: 4px;
 
-        margin-bottom: 14px;
+        margin-bottom: 7px;
     }
+
+
+    /* -----------------------------------------------------
+       INPUT + SELECT
+    ----------------------------------------------------- */
 
     input,
     select {
-        width: 100%;
+        height: 29px;
 
-        height: 46px;
+        padding: 0 7px;
 
-        padding: 0 12px;
+        border-radius: 7px;
 
-        border-radius: 11px;
-
-        font-size: 14px;
+        font-size: 8px;
     }
+
+
+    /* -----------------------------------------------------
+       ADD BUTTON
+    ----------------------------------------------------- */
 
     .add-btn {
         width: 100%;
 
-        height: 46px;
+        height: 29px;
 
-        grid-column: auto;
+        border-radius: 7px;
 
-        border-radius: 11px;
-
-        font-size: 14px;
+        font-size: 8px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        FILTERS
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .filters {
-        display: flex;
-
         flex-wrap: wrap;
 
-        gap: 6px;
+        gap: 3px;
 
-        margin-bottom: 10px;
+        margin-bottom: 5px;
     }
 
     .filter {
-        padding: 6px 12px;
+        padding: 3px 6px;
 
-        border-radius: 18px;
+        border-radius: 15px;
 
-        font-size: 12px;
+        font-size: 7px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        TASK LIST
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .task-list {
         width: 100%;
 
-        border-radius: 13px;
-
-        overflow: hidden;
+        border-radius: 8px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        TASK
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .task {
-        min-height: 64px;
-
-        display: grid;
+        min-height: 36px;
 
         grid-template-columns:
-            30px
+            18px
             minmax(0, 1fr)
-            72px;
+            28px;
 
         grid-template-rows:
             auto
             auto;
 
-        align-items: center;
+        gap: 2px 3px;
 
-        gap: 4px 7px;
-
-        padding: 8px 9px;
+        padding: 4px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        CHECKBOX
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .check {
-        width: 25px;
-
-        height: 25px;
+        width: 16px;
+        height: 16px;
 
         grid-column: 1;
-
         grid-row: 1 / span 2;
+
+        border-radius: 4px;
+    }
+
+    .check:checked::after {
+        left: 2px;
+        top: -4px;
+
+        font-size: 14px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        TASK NAME
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .task-name {
         grid-column: 2;
-
         grid-row: 1;
 
-        min-width: 0;
+        font-size: 8px;
 
-        font-size: 14px;
-
-        line-height: 1.2;
-
-        overflow-wrap: anywhere;
-
-        word-break: break-word;
+        line-height: 1.1;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        BADGE
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .badge {
         grid-column: 2;
-
         grid-row: 2;
 
         justify-self: start;
 
-        padding: 3px 8px;
+        padding: 1px 4px;
 
-        font-size: 11px;
+        font-size: 6px;
 
         max-width: 100%;
 
         overflow: hidden;
 
         text-overflow: ellipsis;
+
+        white-space: nowrap;
     }
 
 
-    /* -------------------------------------
-       ACTION BUTTONS
-    ------------------------------------- */
+    /* -----------------------------------------------------
+       ACTIONS
+    ----------------------------------------------------- */
 
     .actions {
         grid-column: 3;
-
         grid-row: 1 / span 2;
 
         display: flex;
@@ -1077,196 +995,286 @@ select:focus {
         flex-direction: column;
 
         justify-content: center;
+        align-items: center;
 
-        gap: 5px;
+        gap: 2px;
     }
 
     .action-btn {
-        width: 32px;
+        width: 19px;
+        height: 19px;
 
-        height: 32px;
+        border-radius: 5px;
 
-        padding: 0;
-
-        border-radius: 8px;
-
-        font-size: 14px;
+        font-size: 8px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        EMPTY
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .empty {
-        padding: 25px 10px;
+        padding: 12px 4px;
 
-        font-size: 14px;
+        font-size: 7px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        FOOTER
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .footer {
-        display: flex;
+        padding-top: 5px;
 
-        justify-content: space-between;
+        gap: 4px;
 
-        align-items: center;
-
-        gap: 8px;
-
-        padding-top: 13px;
-
-        font-size: 11px;
+        font-size: 7px;
     }
 
     #clearCompletedBtn {
-        font-size: 11px;
+        font-size: 7px;
+
+        padding: 2px;
     }
 
 
-    /* -------------------------------------
+    /* -----------------------------------------------------
        TOAST
-    ------------------------------------- */
+    ----------------------------------------------------- */
 
     .toast {
-        bottom: 15px;
+        bottom: 8px;
 
-        max-width:
-            calc(100vw - 30px);
+        max-width: calc(100vw - 16px);
 
-        padding: 9px 16px;
+        padding: 6px 10px;
 
-        font-size: 12px;
-
-        white-space: nowrap;
+        font-size: 8px;
     }
 }
 
 
-/* =========================================
+/* =========================================================
    VERY SMALL PHONES
-   360px and below
-========================================= */
+   360px AND BELOW
+
+   EVEN SMALLER BOX
+========================================================= */
 
 @media (max-width: 360px) {
 
     .app {
-        width:
-            calc(100vw - 12px);
+        width: 50vw;
 
-        max-height:
-            calc(100dvh - 12px);
+        min-width: 195px;
+        max-width: 250px;
 
-        padding: 13px 9px;
+        max-height: 56dvh;
 
-        border-radius: 16px;
+        padding: 8px;
+
+        border-radius: 13px;
     }
-
 
     .header {
-        gap: 5px;
+        gap: 3px;
+        margin-bottom: 6px;
     }
-
 
     .title-section h1 {
-        font-size: 23px;
+        font-size: 15px;
     }
-
 
     .title-section p {
-        font-size: 10px;
+        font-size: 6px;
     }
-
 
     .save-btn {
-        padding: 7px 9px;
-
-        font-size: 11px;
+        padding: 4px 5px;
+        font-size: 7px;
     }
-
 
     .progress-card {
-        padding: 10px;
+        padding: 5px;
+        margin-bottom: 6px;
     }
 
+    .progress-header {
+        font-size: 7px;
+    }
+
+    .progress-track {
+        height: 5px;
+    }
 
     input,
     select,
     .add-btn {
-        height: 43px;
-
-        font-size: 13px;
+        height: 27px;
+        font-size: 7px;
     }
 
+    .filter {
+        padding: 2px 5px;
+        font-size: 6px;
+    }
 
     .task {
         grid-template-columns:
-            27px
+            16px
             minmax(0, 1fr)
-            64px;
+            27px;
 
-        padding: 7px 6px;
+        padding: 3px;
     }
-
 
     .check {
-        width: 22px;
-
-        height: 22px;
+        width: 14px;
+        height: 14px;
     }
-
 
     .task-name {
-        font-size: 13px;
+        font-size: 6.5px;
     }
-
 
     .badge {
-        font-size: 10px;
-
-        padding: 2px 6px;
+        font-size: 5px;
+        padding: 1px 3px;
     }
 
-
     .action-btn {
-        width: 29px;
+        width: 18px;
+        height: 18px;
 
-        height: 29px;
+        font-size: 7px;
+    }
 
-        font-size: 13px;
+    .empty {
+        padding: 10px 3px;
+        font-size: 6px;
+    }
+
+    .footer {
+        padding-top: 4px;
+        font-size: 6px;
+    }
+
+    #clearCompletedBtn {
+        font-size: 6px;
     }
 }
 
 
-/* =========================================
-   LANDSCAPE PHONES
-========================================= */
+/* =========================================================
+   LANDSCAPE MOBILE
+========================================================= */
 
 @media (max-width: 800px) and (orientation: landscape) {
 
+    .background {
+        background-size: 100% 100%;
+        background-position: center center;
+    }
+
     .app {
-        max-height:
-            calc(100dvh - 12px);
+        width: 45vw;
 
-        width:
-            min(760px, calc(100vw - 20px));
+        min-width: 250px;
+        max-width: 360px;
 
-        padding: 14px 18px;
+        max-height: 78dvh;
+
+        padding: 8px 10px;
+
+        border-radius: 14px;
     }
 
     .header {
-        margin-bottom: 12px;
+        margin-bottom: 6px;
+    }
+
+    .title-section h1 {
+        font-size: 18px;
+    }
+
+    .title-section p {
+        font-size: 7px;
+    }
+
+    .save-btn {
+        padding: 4px 7px;
+        font-size: 8px;
     }
 
     .progress-card {
-        margin-bottom: 12px;
+        padding: 6px 8px;
+        margin-bottom: 6px;
+    }
+
+    .progress-header {
+        margin-bottom: 4px;
+        font-size: 8px;
+    }
+
+    .progress-track {
+        height: 5px;
     }
 
     .add-task {
-        margin-bottom: 10px;
+        grid-template-columns:
+            minmax(0, 1fr)
+            80px
+            70px;
+
+        gap: 4px;
+
+        margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    .add-btn {
+        height: 28px;
+        font-size: 8px;
+    }
+
+    .filters {
+        margin-bottom: 5px;
+    }
+
+    .filter {
+        padding: 3px 6px;
+        font-size: 7px;
+    }
+
+    .task {
+        min-height: 34px;
+        padding: 3px 5px;
+    }
+
+    .check {
+        width: 17px;
+        height: 17px;
+    }
+
+    .task-name {
+        font-size: 8px;
+    }
+
+    .badge {
+        font-size: 6px;
+    }
+
+    .action-btn {
+        width: 19px;
+        height: 19px;
+        font-size: 7px;
+    }
+
+    .footer {
+        padding-top: 5px;
+        font-size: 7px;
     }
 }
